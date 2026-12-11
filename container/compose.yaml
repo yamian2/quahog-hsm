@@ -1,0 +1,49 @@
+name: quahog-hsm
+
+services:
+  softhsm:
+    image: yamian2/quahog-hsm:local
+    build:
+      context: ..
+      dockerfile: container/Dockerfile
+      additional_contexts:
+        softhsm-source: ../sources/SoftHSMv2
+        proxy-source: ../sources/pkcs11-proxy
+    ports:
+      - "127.0.0.1:2345:2345"
+    environment:
+      TOKEN_LABEL: SoftHSM
+      TOKEN_USER_PIN_FILE: /run/secrets/user-pin
+      TOKEN_SO_PIN_FILE: /run/secrets/so-pin
+    secrets:
+      - source: proxy-psk
+        target: proxy.psk
+      - source: user-pin
+        target: user-pin
+      - source: so-pin
+        target: so-pin
+    volumes:
+      - tokens:/var/lib/softhsm
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    restart: unless-stopped
+
+secrets:
+  proxy-psk:
+    file: ../secrets/proxy.psk
+  user-pin:
+    file: ../secrets/user-pin
+  so-pin:
+    file: ../secrets/so-pin
+
+volumes:
+  tokens:

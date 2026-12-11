@@ -1,0 +1,19 @@
+config_diagnostics = 1
+openssl_conf = openssl_init
+
+[openssl_init]
+providers = providers
+alg_section = algorithms
+
+[providers]
+default = default_provider
+symcryptprovider = symcrypt_provider
+
+[default_provider]
+activate = 1
+
+[symcrypt_provider]
+activate = 1
+
+[algorithms]
+default_properties = ?provider=symcryptprovider

@@ -1,0 +1,6 @@
+**
+!LICENSE
+!container/
+!container/**
+**/.git
+**/__pycache__

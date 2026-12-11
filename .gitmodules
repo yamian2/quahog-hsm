@@ -1,0 +1,8 @@
+[submodule "softhsm"]
+	path = sources/SoftHSMv2
+	url = https://github.com/yamian2/SoftHSMv2.git
+	branch = integration/scossl-provider
+[submodule "proxy"]
+	path = sources/pkcs11-proxy
+	url = https://github.com/yamian2/pkcs11-proxy.git
+	branch = feature/softhsm-pqc
